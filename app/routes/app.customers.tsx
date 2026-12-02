@@ -110,6 +110,21 @@ export default function Customers() {
               />
             </Card>
           </div>
+          {d.visitors.data.landingPages.length > 0 && (
+            <div style={{ marginTop: 14 }}>
+              <Card title="Top landing pages" subtitle="Where visits start">
+                <DataTable
+                  rowKey={(r) => r.path}
+                  rows={d.visitors.data.landingPages.slice(0, 10)}
+                  columns={[
+                    { label: "Page", render: (r) => r.path },
+                    { label: "Sessions", align: "right", render: (r) => r.sessions.toLocaleString("en-GB") },
+                    { label: "Conversion", align: "right", render: (r) => pct(r.conversionRate, 2) },
+                  ]}
+                />
+              </Card>
+            </div>
+          )}
         </s-section>
       )}
       {!d.visitors.data && d.visitors.error && !d.visitors.error.includes("not switched on") && (
