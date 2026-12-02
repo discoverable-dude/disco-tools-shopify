@@ -192,9 +192,14 @@ same length.
   "current":  { "sessions": 18400, "visitors": 12100, "conversionRate": 0.021, "completedCheckouts": 386 },
   "previous": { "sessions": 16900, "visitors": 11200, "conversionRate": 0.019, "completedCheckouts": 321 },
   "daily":   [{ "date": "2026-11-25", "sessions": 610, "visitors": 402, "conversionRate": 0.022 }],
-  "sources": [{ "source": "search", "sessions": 8200, "visitors": 5900, "conversionRate": 0.025, "completedCheckouts": 205 }]
+  "sources": [{ "source": "search", "sessions": 8200, "visitors": 5900, "conversionRate": 0.025, "completedCheckouts": 205 }],
+  "landingPages": [{ "path": "/products/blue-socks", "sessions": 940, "visitors": 760, "conversionRate": 0.031, "completedCheckouts": 29 }],
+  "diagnostics": { "botFilterDropped": false, "rowCounts": { "totals": 1, "daily": 30, "sources": 9, "landing_pages": 25 }, "errors": [] }
 }
 ```
+`current` and `previous` also carry `pageviews` and `bounceRate` (a fraction) when Shopify returns them. `diagnostics` explains an
+empty result: `rowCounts` shows how many rows each query returned, `errors` lists optional queries that failed, and
+`botFilterDropped` is true when no human-only sessions were found so the totals include all sessions.
 `conversionRate` is a fraction (0.021 = 2.1%). Bot sessions are excluded. When the permission is not granted yet
 the call returns HTTP 200 `{ "ok": false, "reason": "..." }`, so the report can show "not switched on yet" for that store.
 
